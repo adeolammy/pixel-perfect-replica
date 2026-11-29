@@ -194,6 +194,6 @@ export function closingLabel(date: string, days: number): string {
   if (days === 0) return "Closes today";
   if (days === 1) return "Closes tomorrow";
   if (days <= 7) return `Closes in ${days}d`;
-  const [y, m, d] = date.split("-").map(Number);
+  const [y = 0, m = 1, d = 1] = date.split("-").map(Number);
   return `Closes ${new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
 }
