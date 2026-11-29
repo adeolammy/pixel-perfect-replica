@@ -42,13 +42,16 @@ export type Database = {
           description: string | null
           external_id: string | null
           id: string
+          interview_date: string | null
           location: string | null
           match_score: number | null
           matched_requirements: string[] | null
           missing_requirements: string[] | null
+          notes: string | null
           recommended: boolean | null
           salary: string | null
           source: string | null
+          status: string
           tailored_cv_markdown: string | null
           title: string
           url: string | null
@@ -65,13 +68,16 @@ export type Database = {
           description?: string | null
           external_id?: string | null
           id?: string
+          interview_date?: string | null
           location?: string | null
           match_score?: number | null
           matched_requirements?: string[] | null
           missing_requirements?: string[] | null
+          notes?: string | null
           recommended?: boolean | null
           salary?: string | null
           source?: string | null
+          status?: string
           tailored_cv_markdown?: string | null
           title: string
           url?: string | null
@@ -88,13 +94,16 @@ export type Database = {
           description?: string | null
           external_id?: string | null
           id?: string
+          interview_date?: string | null
           location?: string | null
           match_score?: number | null
           matched_requirements?: string[] | null
           missing_requirements?: string[] | null
+          notes?: string | null
           recommended?: boolean | null
           salary?: string | null
           source?: string | null
+          status?: string
           tailored_cv_markdown?: string | null
           title?: string
           url?: string | null

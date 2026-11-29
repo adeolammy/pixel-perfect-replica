@@ -21,6 +21,9 @@ export type Job = {
   applied_at: string | null;
   apply_requested: boolean | null;
   apply_requested_at: string | null;
+  status: string;
+  interview_date: string | null;
+  notes: string | null;
 };
 
 export const jobsQuery = {

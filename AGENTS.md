@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep application tracking validation and date helpers in `src/lib/application-tracking.ts`, and persist tracking edits through an authenticated server function using user-scoped RLS; this shares rules between tests and UI without bypassing owner access.
+- Render tracking controls in a dedicated application tracker inside applied job cards; this keeps the same tracker available in Applied and All Jobs details.
