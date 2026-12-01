@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as ApiPublicGetPendingJobsRouteImport } from './routes/api/public/get-pending-jobs'
 import { Route as ApiPublicMarkJobAppliedRouteImport } from './routes/api/public/mark-job-applied'
@@ -22,6 +23,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
@@ -43,11 +49,13 @@ const ApiPublicMarkJobAppliedRoute = ApiPublicMarkJobAppliedRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/get-pending-jobs': typeof ApiPublicGetPendingJobsRoute
   '/api/public/mark-job-applied': typeof ApiPublicMarkJobAppliedRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/': typeof AuthenticatedIndexRoute
   '/api/public/get-pending-jobs': typeof ApiPublicGetPendingJobsRoute
   '/api/public/mark-job-applied': typeof ApiPublicMarkJobAppliedRoute
@@ -56,6 +64,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/api/public/get-pending-jobs': typeof ApiPublicGetPendingJobsRoute
   '/api/public/mark-job-applied': typeof ApiPublicMarkJobAppliedRoute
@@ -65,11 +74,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/reset-password'
     | '/api/public/get-pending-jobs'
     | '/api/public/mark-job-applied'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
+    | '/reset-password'
     | '/'
     | '/api/public/get-pending-jobs'
     | '/api/public/mark-job-applied'
@@ -77,6 +88,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_authenticated'
     | '/auth'
+    | '/reset-password'
     | '/_authenticated/'
     | '/api/public/get-pending-jobs'
     | '/api/public/mark-job-applied'
@@ -85,6 +97,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicGetPendingJobsRoute: typeof ApiPublicGetPendingJobsRoute
   ApiPublicMarkJobAppliedRoute: typeof ApiPublicMarkJobAppliedRoute
 }
@@ -103,6 +116,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/': {
@@ -143,6 +163,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicGetPendingJobsRoute: ApiPublicGetPendingJobsRoute,
   ApiPublicMarkJobAppliedRoute: ApiPublicMarkJobAppliedRoute,
 }
