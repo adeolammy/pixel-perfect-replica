@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -56,6 +57,7 @@ export type Database = {
           title: string
           url: string | null
         }
+        ComputedFields: never
         Insert: {
           applied?: boolean | null
           applied_at?: string | null
