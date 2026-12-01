@@ -1,0 +1,1 @@
+ALTER TABLE public.jobs ADD COLUMN IF NOT EXISTS interview_prep text, ADD COLUMN IF NOT EXISTS interview_prep_at timestamptz;

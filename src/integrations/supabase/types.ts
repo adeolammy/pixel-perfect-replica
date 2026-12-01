@@ -44,6 +44,8 @@ export type Database = {
           external_id: string | null
           id: string
           interview_date: string | null
+          interview_prep: string | null
+          interview_prep_at: string | null
           location: string | null
           match_score: number | null
           matched_requirements: string[] | null
@@ -71,6 +73,8 @@ export type Database = {
           external_id?: string | null
           id?: string
           interview_date?: string | null
+          interview_prep?: string | null
+          interview_prep_at?: string | null
           location?: string | null
           match_score?: number | null
           matched_requirements?: string[] | null
@@ -97,6 +101,8 @@ export type Database = {
           external_id?: string | null
           id?: string
           interview_date?: string | null
+          interview_prep?: string | null
+          interview_prep_at?: string | null
           location?: string | null
           match_score?: number | null
           matched_requirements?: string[] | null

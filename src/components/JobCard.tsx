@@ -16,6 +16,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { ApplicationTracker, StageBadge } from "@/components/ApplicationTracker";
+import { InterviewCoach } from "@/components/InterviewCoach";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { deleteJob, downloadText, isManual, markApplied, requestApply, scoreTone, slugify, type Job, daysSince, ageLevel, formatAdded, STALE_AFTER_DAYS, daysUntilClosing, closingLevel, closingLabel } from "@/lib/jobs";
@@ -201,6 +202,7 @@ export function JobCard({ job, defaultOpen = false }: { job: Job; defaultOpen?: 
           ) : null}
 
           {job.applied ? <ApplicationTracker job={job} /> : null}
+          {job.applied ? <InterviewCoach job={job} /> : null}
 
           {job.description ? (
             <p className="line-clamp-6 whitespace-pre-wrap text-sm text-muted-foreground">{job.description}</p>

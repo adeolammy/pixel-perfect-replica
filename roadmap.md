@@ -6,4 +6,6 @@
 - [x] Forgot password & reset page.
 - [ ] Verify signed-in saving and reload (blocked: external Supabase session unavailable to automated testing).
 
-AI interview preparation and local Windows automation remain outside this phase.
+- [x] Phase 3: AI interview coach on applied job cards.
+
+Local Windows automation remain outside this phase.

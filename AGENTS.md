@@ -11,3 +11,4 @@
 
 - Keep application tracking validation and date helpers in `src/lib/application-tracking.ts`, and persist tracking edits through an authenticated server function using user-scoped RLS; this shares rules between tests and UI without bypassing owner access.
 - Render tracking controls in a dedicated application tracker inside applied job cards; this keeps the same tracker available in Applied and All Jobs details.
+- AI interview prep runs in `src/lib/interview-prep.functions.ts` (authenticated server fn, user-scoped client, saves to `jobs.interview_prep`); keeps prompts and the gateway key server-side while matching/scoring stays in local scripts.

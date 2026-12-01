@@ -24,6 +24,8 @@ export type Job = {
   status: string;
   interview_date: string | null;
   notes: string | null;
+  interview_prep?: string | null;
+  interview_prep_at?: string | null;
 };
 
 export const jobsQuery = {
