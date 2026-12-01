@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { ApplicationTracker, StageBadge } from "@/components/ApplicationTracker";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { deleteJob, downloadText, isManual, markApplied, requestApply, scoreTone, slugify, type Job, daysSince, ageLevel, formatAdded, STALE_AFTER_DAYS, daysUntilClosing, closingLevel, closingLabel } from "@/lib/jobs";
@@ -172,7 +173,7 @@ export function JobCard({ job, defaultOpen = false }: { job: Job; defaultOpen?: 
           </div>
         </div>
         {job.applied ? (
-          <span className="shrink-0 rounded border border-success/40 px-1.5 py-0.5 font-mono text-xs text-success">Applied</span>
+          <StageBadge status={job.status} />
         ) : null}
         {isManual(job) ? (
           <span className="shrink-0 rounded border px-1.5 py-0.5 font-mono text-xs text-muted-foreground">
@@ -198,6 +199,8 @@ export function JobCard({ job, defaultOpen = false }: { job: Job; defaultOpen?: 
               <Chips items={job.missing_requirements} tone="miss" />
             </div>
           ) : null}
+
+          {job.applied ? <ApplicationTracker job={job} /> : null}
 
           {job.description ? (
             <p className="line-clamp-6 whitespace-pre-wrap text-sm text-muted-foreground">{job.description}</p>

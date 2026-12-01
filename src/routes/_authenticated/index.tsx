@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AgeBadge, ClosingBadge, JobCard, ScoreDot } from "@/components/JobCard";
+import { StageBadge } from "@/components/ApplicationTracker";
+import { PIPELINE_STAGES, STAGE_LABELS, matchesApplicationFilter, type ApplicationFilter } from "@/lib/application-tracking";
 import { LocalBridgeToolbar } from "@/components/LocalBridgeToolbar";
 import { jobsQuery, type Job } from "@/lib/jobs";
 import { cn } from "@/lib/utils";
@@ -168,7 +170,7 @@ function AllJobsTable({ jobs, filter }: { jobs: Job[]; filter: string }) {
                       aria-hidden
                       className={cn("size-1.5 rounded-full", job.applied ? "bg-success" : "bg-muted-foreground/50")}
                     />
-                    {job.applied ? "Applied" : "Open"}
+                    {job.applied ? <StageBadge status={job.status} /> : "Open"}
                   </span>
                 </td>
               </tr>
@@ -238,6 +240,13 @@ function Dashboard() {
   const applied = visible
     .filter((j) => j.applied)
     .sort((a, b) => (b.applied_at ?? "").localeCompare(a.applied_at ?? ""));
+  const [stageFilter, setStageFilter] = useState<ApplicationFilter>("all");
+  const appliedShown = applied.filter((j) => matchesApplicationFilter(j, stageFilter));
+  const filterOptions: { value: ApplicationFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    ...PIPELINE_STAGES.map((s) => ({ value: s, label: STAGE_LABELS[s] })),
+    { value: "closed", label: "Rejected / Archived" },
+  ];
   const queued = jobs.filter((j) => j.apply_requested && !j.applied).length;
 
   return (
@@ -321,7 +330,20 @@ function Dashboard() {
 
             <TabsContent value="applied" className="space-y-2">
               {applied.length ? (
-                applied.map((job) => <JobCard key={job.id} job={job} />)
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by stage">
+                  {filterOptions.map((o) => (
+                    <button key={o.value} type="button" aria-pressed={stageFilter === o.value}
+                      onClick={() => setStageFilter(o.value)}
+                      className={cn("rounded-full border px-2.5 py-1 text-xs transition-colors",
+                        stageFilter === o.value ? "border-primary/60 bg-primary/10 text-foreground" : "border-border/60 text-muted-foreground hover:text-foreground")}>
+                      {o.label}{" "}
+                      <span className="font-mono text-[10px] opacity-70">{applied.filter((j) => matchesApplicationFilter(j, o.value)).length}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              {applied.length ? (
+                appliedShown.length ? appliedShown.map((job) => <JobCard key={job.id} job={job} />) : <Empty>No applications at this stage.</Empty>
               ) : (
                 <Empty>No applied jobs yet. Jobs you mark as applied will appear here.</Empty>
               )}
