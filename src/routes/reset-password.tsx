@@ -11,6 +11,10 @@ export const Route = createFileRoute("/reset-password")({
     meta: [
       { title: "Reset password — Glasgow Job Dashboard" },
       { name: "description", content: "Choose a new password for your dashboard account." },
+      { property: "og:title", content: "Reset password — Glasgow Job Dashboard" },
+      { property: "og:description", content: "Choose a new password for your private dashboard account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ResetPasswordPage,

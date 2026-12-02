@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      candidate_profiles: {
+        Row: {
+          certifications: NonNullable<Json>
+          created_at: string
+          education: NonNullable<Json>
+          experience: NonNullable<Json>
+          locations: string[]
+          salary_max: number | null
+          salary_min: number | null
+          skills: NonNullable<Json>
+          target_roles: string[]
+          updated_at: string
+          user_id: string
+          work_styles: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          certifications?: NonNullable<Json>
+          created_at?: string
+          education?: NonNullable<Json>
+          experience?: NonNullable<Json>
+          locations?: string[]
+          salary_max?: number | null
+          salary_min?: number | null
+          skills?: NonNullable<Json>
+          target_roles?: string[]
+          updated_at?: string
+          user_id: string
+          work_styles?: string[]
+        }
+        Update: {
+          certifications?: NonNullable<Json>
+          created_at?: string
+          education?: NonNullable<Json>
+          experience?: NonNullable<Json>
+          locations?: string[]
+          salary_max?: number | null
+          salary_min?: number | null
+          skills?: NonNullable<Json>
+          target_roles?: string[]
+          updated_at?: string
+          user_id?: string
+          work_styles?: string[]
+        }
+        Relationships: []
+      }
       dashboard_owners: {
         Row: {
           created_at: string

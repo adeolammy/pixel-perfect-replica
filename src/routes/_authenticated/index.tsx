@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowUpDown, LogOut, RefreshCw, Search } from "lucide-react";
+import { ArrowUpDown, LogOut, RefreshCw, Search, UserRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 import { Button } from "@/components/ui/button";
@@ -263,6 +263,9 @@ function Dashboard() {
             </div>
           </div>
           <div className="flex shrink-0 gap-1.5">
+            <Button asChild variant="ghost" size="sm" title="Profile & Targeting">
+              <Link to="/profile" aria-label="Profile & Targeting"><UserRound className="size-3.5" /><span className="hidden sm:inline">Profile</span></Link>
+            </Button>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
               <RefreshCw className={cn("size-3.5", isFetching && "animate-spin")} />
               <span className="hidden sm:inline">Refresh</span>
