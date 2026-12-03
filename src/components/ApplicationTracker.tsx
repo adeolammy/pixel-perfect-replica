@@ -15,12 +15,22 @@ import {
 import { updateApplicationTracking } from "@/lib/application-tracking.functions";
 
 export const STAGE_TONE: Record<ApplicationStage, string> = {
-  applied: "border-success/40 text-success",
-  screening: "border-sky-400/40 text-sky-400",
-  interview: "border-primary/50 text-primary",
-  offer: "border-amber-400/50 text-amber-400",
-  rejected: "border-destructive/50 text-destructive",
-  archived: "border-border text-muted-foreground",
+  applied: "border-stage-applied/50 text-stage-applied",
+  screening: "border-stage-screening/50 text-stage-screening",
+  interview: "border-stage-interview/50 text-stage-interview",
+  offer: "border-stage-offer/50 text-stage-offer",
+  rejected: "border-stage-rejected/50 text-stage-rejected",
+  archived: "border-stage-archived/60 text-stage-archived",
+};
+
+/** Left accent stripe and hover/open glow for a job card at each stage. */
+export const STAGE_CARD: Record<ApplicationStage, string> = {
+  applied: "border-l-stage-applied hover:shadow-[0_0_0_1px_var(--stage-applied)]",
+  screening: "border-l-stage-screening hover:shadow-[0_0_0_1px_var(--stage-screening)]",
+  interview: "border-l-stage-interview hover:shadow-[0_0_0_1px_var(--stage-interview)]",
+  offer: "border-l-stage-offer hover:shadow-[0_0_0_1px_var(--stage-offer)]",
+  rejected: "border-l-stage-rejected hover:shadow-[0_0_0_1px_var(--stage-rejected)]",
+  archived: "border-l-stage-archived hover:shadow-[0_0_0_1px_var(--stage-archived)]",
 };
 
 export function StageBadge({ status }: { status: string | null | undefined }) {

@@ -70,6 +70,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-surface: var(--surface);
   --color-info: var(--info);
+  --color-stage-applied: var(--stage-applied);
+  --color-stage-screening: var(--stage-screening);
+  --color-stage-interview: var(--stage-interview);
+  --color-stage-offer: var(--stage-offer);
+  --color-stage-rejected: var(--stage-rejected);
+  --color-stage-archived: var(--stage-archived);
+  --color-profile: var(--profile);
+  --color-card-hover: var(--card-hover);
 }
 
 :root {
@@ -113,6 +121,14 @@
   --warning-foreground: oklch(0.25 0.05 75);
   --surface: oklch(0.985 0.003 250);
   --info: oklch(0.6 0.12 230);
+  --stage-applied: oklch(0.554 0.046 257);
+  --stage-screening: oklch(0.746 0.16 233);
+  --stage-interview: oklch(0.769 0.165 70);
+  --stage-offer: oklch(0.696 0.15 163);
+  --stage-rejected: oklch(0.645 0.215 16);
+  --stage-archived: oklch(0.446 0.043 257);
+  --profile: oklch(0.965 0.018 250);
+  --card-hover: oklch(0.97 0.012 277);
 }
 
 .dark {
@@ -154,6 +170,14 @@
   --warning: oklch(0.8 0.14 78);
   --warning-foreground: oklch(0.22 0.05 75);
   --info: oklch(0.72 0.12 230);
+  --stage-applied: oklch(0.554 0.046 257);
+  --stage-screening: oklch(0.746 0.16 233);
+  --stage-interview: oklch(0.769 0.165 70);
+  --stage-offer: oklch(0.696 0.15 163);
+  --stage-rejected: oklch(0.645 0.215 16);
+  --stage-archived: oklch(0.446 0.043 257);
+  --profile: oklch(0.165 0.05 255);
+  --card-hover: oklch(0.245 0.055 270);
 }
 
 @layer base {

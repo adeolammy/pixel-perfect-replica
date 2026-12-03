@@ -9,9 +9,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset password — Glasgow Job Dashboard" },
+      { title: "Reset password — ApplyFlow" },
       { name: "description", content: "Choose a new password for your dashboard account." },
-      { property: "og:title", content: "Reset password — Glasgow Job Dashboard" },
+      { property: "og:title", content: "Reset password — ApplyFlow" },
       { property: "og:description", content: "Choose a new password for your private dashboard account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

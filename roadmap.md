@@ -13,3 +13,8 @@
 - [x] Phase 3: AI interview coach on applied job cards.
 
 Local Windows automation remain outside this phase.
+# Sprint — branding, colors, CV import
+- [x] Rename to ApplyFlow (AF badge, page titles).
+- [x] Stage-colored job cards, hover/open tints, distinct Profile background.
+- [x] CV upload (PDF/Word) and paste box filling background only.
+- [ ] Verify CV import with a real CV while signed in (needs the owner's session).

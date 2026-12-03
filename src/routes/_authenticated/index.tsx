@@ -18,13 +18,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
     meta: [
-      { title: "Glasgow Job Dashboard — Data Analyst & Housing Roles" },
+      { title: "ApplyFlow — Career Application Pipeline" },
       {
         name: "description",
         content:
           "Personal job-search dashboard: review scored Data Analyst and Housing roles in Glasgow, read tailored CVs and cover letters, and track applications.",
       },
-      { property: "og:title", content: "Glasgow Job Dashboard" },
+      { property: "og:title", content: "ApplyFlow" },
       {
         property: "og:description",
         content:
@@ -255,11 +255,11 @@ function Dashboard() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex min-w-0 items-center gap-3">
             <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-md border bg-surface font-mono text-xs text-primary">
-              GJ
+              AF
             </span>
             <div className="min-w-0">
-              <h1 className="truncate text-sm font-semibold tracking-tight">Glasgow Job Command Center</h1>
-              <p className="truncate font-mono text-[11px] text-muted-foreground">data analyst · housing · glasgow</p>
+              <h1 className="truncate text-sm font-semibold tracking-tight">ApplyFlow</h1>
+              <p className="truncate font-mono text-[11px] text-muted-foreground">career application pipeline</p>
             </div>
           </div>
           <div className="flex shrink-0 gap-1.5">

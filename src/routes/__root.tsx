@@ -79,10 +79,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Glasgow Job Dashboard" },
+      { title: "ApplyFlow" },
       { name: "description", content: "Private job application dashboard." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Glasgow Job Dashboard" },
+      { property: "og:title", content: "ApplyFlow" },
       { property: "og:description", content: "Private job application dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

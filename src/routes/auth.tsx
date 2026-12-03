@@ -9,9 +9,9 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Glasgow Job Dashboard" },
+      { title: "Sign in — ApplyFlow" },
       { name: "description", content: "Sign in to your private job application dashboard." },
-      { property: "og:title", content: "Sign in — Glasgow Job Dashboard" },
+      { property: "og:title", content: "Sign in — ApplyFlow" },
       { property: "og:description", content: "Sign in to your private job application dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -63,9 +63,9 @@ function AuthPage() {
     <main className="flex min-h-screen items-center justify-center bg-background px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-lg border bg-card p-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Job Application Dashboard</h1>
+          <h1 className="text-xl font-semibold tracking-tight">ApplyFlow</h1>
           <p className="text-sm text-muted-foreground">
-            {mode === "in" ? "Sign in to continue" : mode === "up" ? "Create your account" : "Enter your email and we'll send a reset link"}
+            {mode === "in" ? "Sign in to your ApplyFlow pipeline" : mode === "up" ? "Create your account" : "Enter your email and we'll send a reset link"}
           </p>
         </div>
         <div className="space-y-1.5">

@@ -15,7 +15,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { ApplicationTracker, StageBadge } from "@/components/ApplicationTracker";
+import { ApplicationTracker, StageBadge, STAGE_CARD } from "@/components/ApplicationTracker";
+import { applicationStage } from "@/lib/application-tracking";
 import { InterviewCoach } from "@/components/InterviewCoach";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -86,7 +87,7 @@ function DocBlock({
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-md border border-border/60 bg-background/40">
+    <div className={cn("rounded-md border transition-colors hover:border-primary/40", open ? "border-primary/40 bg-primary/5" : "border-border/60 bg-background/40")}>
       <div className="flex items-center justify-between gap-2 px-3 py-2">
         <button
           type="button"
@@ -151,7 +152,13 @@ export function JobCard({ job, defaultOpen = false }: { job: Job; defaultOpen?: 
   const slug = slugify(`${job.title}-${job.company ?? ""}`) || "job";
 
   return (
-    <article className="rounded-lg border border-border/60 bg-card transition-colors hover:border-border">
+    <article
+      className={cn(
+        "rounded-lg border border-l-4 border-border/60 bg-card transition-all duration-150 hover:-translate-y-px hover:bg-card-hover",
+        job.applied ? STAGE_CARD[applicationStage(job.status)] : "border-l-primary/40 hover:border-primary/50 hover:shadow-[0_0_0_1px_var(--primary)]",
+        open && "bg-card-hover shadow-lg",
+      )}
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -186,7 +193,7 @@ export function JobCard({ job, defaultOpen = false }: { job: Job; defaultOpen?: 
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-border/60 px-4 py-4">
+        <div className="space-y-4 rounded-b-lg border-t border-border/60 bg-background/40 px-4 py-4">
           {job.matched_requirements?.length ? (
             <div className="space-y-1.5">
               <p className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">Matched requirements</p>
