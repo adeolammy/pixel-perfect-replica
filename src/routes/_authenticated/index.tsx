@@ -91,6 +91,14 @@ function SourceRibbon({
   );
 }
 
+type TabKey = "overview" | "recommended" | "applied" | "all";
+const TAB_TONES: Record<TabKey, { bg: string; active: string }> = {
+  overview: { bg: "bg-[#0f172a] border-[#334155]", active: "data-[state=active]:bg-[#0f172a] data-[state=active]:ring-1 data-[state=active]:ring-[#64748b]" },
+  recommended: { bg: "bg-[#2e1065] border-[#5b21b6]", active: "data-[state=active]:bg-[#2e1065] data-[state=active]:ring-1 data-[state=active]:ring-[#8b5cf6]" },
+  applied: { bg: "bg-[#064e3b] border-[#047857]", active: "data-[state=active]:bg-[#064e3b] data-[state=active]:ring-1 data-[state=active]:ring-[#10b981]" },
+  all: { bg: "bg-[#450a0a] border-[#7f1d1d]", active: "data-[state=active]:bg-[#450a0a] data-[state=active]:ring-1 data-[state=active]:ring-[#ef4444]" },
+};
+
 type SortKey = "title" | "company" | "source" | "match_score" | "collected_at" | "closing_date" | "applied";
 
 function AllJobsTable({ jobs, filter }: { jobs: Job[]; filter: string }) {
@@ -247,6 +255,7 @@ function Dashboard() {
     ...PIPELINE_STAGES.map((s) => ({ value: s, label: STAGE_LABELS[s] })),
     { value: "closed", label: "Rejected / Archived" },
   ];
+  const [tab, setTab] = useState<TabKey>("overview");
   const queued = jobs.filter((j) => j.apply_requested && !j.applied).length;
 
   return (
@@ -290,17 +299,17 @@ function Dashboard() {
         ) : isLoading ? (
           <p className="font-mono text-xs text-muted-foreground">Loading jobs…</p>
         ) : (
-          <Tabs defaultValue="overview" className="gap-4">
+          <Tabs value={tab} onValueChange={(v) => setTab(v as TabKey)} className={cn("gap-4 rounded-xl border p-4 transition-colors duration-300", TAB_TONES[tab].bg)}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <TabsList>
-                <TabsTrigger value="overview">Overview</TabsTrigger>
-                <TabsTrigger value="recommended">
+                <TabsTrigger value="overview" className={TAB_TONES.overview.active}>Overview</TabsTrigger>
+                <TabsTrigger value="recommended" className={TAB_TONES.recommended.active}>
                   Recommended <span className="font-mono text-[10px] opacity-70">{recommended.length}</span>
                 </TabsTrigger>
-                <TabsTrigger value="applied">
+                <TabsTrigger value="applied" className={TAB_TONES.applied.active}>
                   Applied <span className="font-mono text-[10px] opacity-70">{applied.length}</span>
                 </TabsTrigger>
-                <TabsTrigger value="all">All Jobs</TabsTrigger>
+                <TabsTrigger value="all" className={TAB_TONES.all.active}>All Jobs</TabsTrigger>
               </TabsList>
               <div className="relative w-full sm:w-72">
                 <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
