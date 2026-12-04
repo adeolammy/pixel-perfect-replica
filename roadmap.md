@@ -18,3 +18,5 @@ Local Windows automation remain outside this phase.
 - [x] Stage-colored job cards, hover/open tints, distinct Profile background.
 - [x] CV upload (PDF/Word) and paste box filling background only.
 - [ ] Verify CV import with a real CV while signed in (needs the owner's session).
+# Phase 4 — Filtering
+- [x] Recommended sort (best match / closing soon / newest), minimum salary filter, combined with search and source; clear filters.

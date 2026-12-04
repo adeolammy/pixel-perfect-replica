@@ -14,6 +14,7 @@ import { PIPELINE_STAGES, STAGE_LABELS, matchesApplicationFilter, type Applicati
 import { LocalBridgeToolbar } from "@/components/LocalBridgeToolbar";
 import { jobsQuery, type Job } from "@/lib/jobs";
 import { cn } from "@/lib/utils";
+import { meetsSalaryMin, sortRecommended, type RecommendedSort } from "@/lib/job-filters";
 
 export const Route = createFileRoute("/_authenticated/")({
   head: () => ({
@@ -243,8 +244,14 @@ function Dashboard() {
   const [source, setSource] = useState<string | null>(null);
   const [filter, setFilter] = useState("");
 
-  const visible = jobs.filter((j) => matchesSource(j, source));
-  const recommended = visible.filter((j) => j.recommended && !j.applied);
+  const [salaryMin, setSalaryMin] = useState<number | null>(null);
+  const [recSort, setRecSort] = useState<RecommendedSort>("score");
+  const q = filter.trim().toLowerCase();
+  const visible = jobs.filter((j) => matchesSource(j, source) && meetsSalaryMin(j, salaryMin));
+  const recommended = sortRecommended(
+    visible.filter((j) => j.recommended && !j.applied && (!q || [j.title, j.company, j.source, j.location].some((v) => v?.toLowerCase().includes(q)))),
+    recSort,
+  );
   const applied = visible
     .filter((j) => j.applied)
     .sort((a, b) => (b.applied_at ?? "").localeCompare(a.applied_at ?? ""));
@@ -323,6 +330,44 @@ function Dashboard() {
             </div>
 
             <SourceRibbon jobs={jobs} value={source} onChange={setSource} />
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <label className="inline-flex items-center gap-2 text-muted-foreground">
+                Min salary
+                <select
+                  aria-label="Minimum salary"
+                  value={salaryMin ?? ""}
+                  onChange={(e) => setSalaryMin(e.target.value ? Number(e.target.value) : null)}
+                  className="h-8 rounded-md border bg-surface px-2 text-foreground"
+                >
+                  <option value="">Any</option>
+                  {[20000, 25000, 30000, 35000, 40000, 50000].map((n) => (
+                    <option key={n} value={n}>£{n / 1000}k+</option>
+                  ))}
+                </select>
+              </label>
+              {tab === "recommended" && (
+                <label className="inline-flex items-center gap-2 text-muted-foreground">
+                  Sort
+                  <select
+                    aria-label="Sort recommended jobs"
+                    value={recSort}
+                    onChange={(e) => setRecSort(e.target.value as RecommendedSort)}
+                    className="h-8 rounded-md border bg-surface px-2 text-foreground"
+                  >
+                    <option value="score">Best match</option>
+                    <option value="closing">Closing soon</option>
+                    <option value="newest">Newest</option>
+                  </select>
+                </label>
+              )}
+              {(source || salaryMin || q) && (
+                <button type="button" className="text-muted-foreground underline hover:text-foreground" onClick={() => { setSource(null); setSalaryMin(null); setFilter(""); }}>
+                  Clear filters
+                </button>
+              )}
+              <span className="ml-auto text-muted-foreground">Jobs with no salary listed are always shown.</span>
+            </div>
 
             <TabsContent value="overview" className="space-y-4">
               <div className="rounded-lg border bg-surface p-4">
